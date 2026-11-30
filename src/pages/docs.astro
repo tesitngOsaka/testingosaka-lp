@@ -19,7 +19,7 @@ docsEntries.sort((a, b) => {
       <ul class="mt-6 space-y-2">
         {docsEntries.map((doc) => (
           <li>
-            <a href={`/docs/${doc.slug}`} class="text-blue-600 hover:underline">{doc.data.title}</a>
+            <a href={`/docs/${doc.id}`} class="text-blue-600 hover:underline">{doc.data.title}</a>
           </li>
         ))}
       </ul>
