@@ -1,8 +1,11 @@
-// 1. Import utilities from `astro:content`
-import { z, defineCollection } from 'astro:content';
+// 1. Import utilities from `astro:content`, `astro/loaders`, and `astro/zod`
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 // 2. Define your collection(s)
 const blogCollection = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
   schema: ({ image }) => z.object({
     draft: z.boolean(),
     title: z.string(),
@@ -11,7 +14,7 @@ const blogCollection = defineCollection({
       src: z.union([image(), z.string()]),
       alt: z.string(),
     }),
-    publishDate: z.string().transform(str => new Date(str)),
+    publishDate: z.coerce.date(),
     author: z.string().default('Astroship'),
     category: z.string(),
     tags: z.array(z.string()),
@@ -19,7 +22,7 @@ const blogCollection = defineCollection({
 });
 
 const docsCollection = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/docs' }),
   schema: z.object({
     title: z.string(),
     description: z.string().optional(),
@@ -29,6 +32,7 @@ const docsCollection = defineCollection({
 });
 
 const teamCollection = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/team' }),
   schema: ({ image }) => z.object({
     draft: z.boolean(),
     name: z.string(),
@@ -37,7 +41,7 @@ const teamCollection = defineCollection({
       src: z.union([image(), z.string()]),
       alt: z.string(),
     }),
-    publishDate: z.string().transform(str => new Date(str)),
+    publishDate: z.coerce.date(),
     link: z.string().optional(),
     bio: z.string().optional(),
   }),
