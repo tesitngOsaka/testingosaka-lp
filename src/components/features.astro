@@ -1,68 +1,100 @@
 ---
-// @ts-ignore
+import Container from "@/components/container.astro";
 import { Icon } from "astro-icon/components";
 
 const features = [
   {
+    num: "01",
     title: "リアルな場での交流",
     description:
       "オンラインイベントは行いません。関西でのリアルな場を通じた交流により、生きた知識や経験を共有します。",
     icon: "bx:bxs-map",
+    accent: "bg-tako-soft text-tako-dark border-tako/15",
   },
   {
+    num: "02",
     title: "すべての人が対象",
     description:
       "テスターやQA専門家だけでなく、ソフトウェアエンジニア、デザイナー、マネージャーなど、プロダクト開発に関わる全員が歓迎されます。",
     icon: "bx:bxs-user",
+    accent: "bg-osaka-yellow-soft text-sauce border-osaka-yellow/40",
   },
   {
+    num: "03",
     title: "ゆるいつながりを作る",
     description:
       "「勉強」よりも「テストを通してつながりを作る」ことを重視。関西でテストに興味がある知り合いを作りましょう。",
     icon: "bx:bx-link",
+    accent: "bg-aonori-soft text-aonori border-aonori/15",
   },
   {
+    num: "04",
     title: "相互の情報交換",
     description:
       "現場でのリアルな体験や知識を共有し合います。テストを通して現場を改善する勇気とモチベーションを持ち帰ってください。",
     icon: "bx:bxs-conversation",
+    accent: "bg-shoga-soft text-shoga border-shoga/15",
   },
   {
+    num: "05",
     title: "ハードルは低く",
     description:
       "これまでテストに関係のないと思っていた人々が一歩踏みだすことをサポート。気軽に参加できる場を目指しています。",
     icon: "bx:bxs-coffee",
+    accent: "bg-tako-soft text-tako-dark border-tako/15",
   },
   {
+    num: "06",
     title: "楽しむ",
     description:
       "コアバリューの１つは「楽しむ」こと。テストを通じた地域のつながりの中で、参加者同士が楽しく学び合える場を提供します。",
     icon: "bx:bxs-smile",
+    accent: "bg-osaka-yellow-soft text-sauce border-osaka-yellow/40",
   },
 ];
 ---
 
-<div class="mt-16 md:mt-0">
-  <h2 class="text-4xl lg:text-5xl font-bold lg:tracking-tight">
-    testingOsakaとは？
-  </h2>
-  <p class="text-lg mt-4 text-slate-600">
-    大阪や関西で働くソフトウェアエンジニアやプロダクト開発の当事者が、テストやQAについて語り、集うコミュニティ（略称：テオ）です。
-  </p>
-</div>
-
-<div class="grid sm:grid-cols-2 md:grid-cols-3 mt-16 gap-16">
-  {
-    features.map((item) => (
-      <div class="flex gap-4 items-start">
-        <div class="mt-1 bg-black rounded-full  p-2 w-8 h-8 shrink-0">
-          <Icon class="text-white" name={item.icon} />
-        </div>
-        <div>
-          <h3 class="font-semibold text-lg">{item.title}</h3>{" "}
-          <p class="text-slate-500 mt-2 leading-relaxed">{item.description}</p>
-        </div>
+<section id="about-teo" class="py-16 sm:py-22 lg:py-24 scroll-mt-20">
+  <Container>
+    <div class="max-w-2xl">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tako-soft border border-tako/15 text-tako-dark text-xs font-bold tracking-[0.14em] uppercase">
+        <span class="w-1.5 h-1.5 rounded-[2px] bg-tako" aria-hidden="true"></span>
+        <span>About Community</span>
       </div>
-    ))
-  }
-</div>
+      <h2 class="mt-4 text-3xl sm:text-4xl font-extrabold tracking-tight text-ink leading-[1.25]">
+        testingOsakaとは？
+      </h2>
+      <p class="mt-4 text-base sm:text-lg text-ink-muted leading-[1.8]">
+        大阪や関西で働くソフトウェアエンジニアやプロダクト開発の当事者が、テストやQAについて語り、集うコミュニティ（略称：テオ）です。
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mt-12">
+      {
+        features.map((item) => (
+          <div class="group bg-surface rounded-2xl border border-line p-6 sm:p-7 transition-all duration-200 hover:-translate-y-1 hover:border-line-strong hover:shadow-lg hover:shadow-sauce/6 flex flex-col">
+            <div class="flex items-center justify-between">
+              <div
+                class:list={[
+                  "w-11 h-11 rounded-xl border flex items-center justify-center transition-transform duration-200 group-hover:scale-105",
+                  item.accent,
+                ]}
+              >
+                <Icon class="w-5 h-5" name={item.icon} />
+              </div>
+              <span class="font-display text-sm font-bold text-ink-subtle/60 tracking-wider">
+                {item.num}
+              </span>
+            </div>
+            <h3 class="mt-5 text-lg font-bold text-ink leading-snug">
+              {item.title}
+            </h3>
+            <p class="mt-2.5 text-sm sm:text-[0.94rem] text-ink-muted leading-[1.8]">
+              {item.description}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </Container>
+</section>

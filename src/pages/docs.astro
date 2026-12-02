@@ -1,7 +1,10 @@
 ---
 import { getCollection } from "astro:content";
-import Layout from "../layouts/Layout.astro";
-import Container from "../components/container.astro";
+import Layout from "@/layouts/Layout.astro";
+import Container from "@/components/container.astro";
+import Sectionhead from "@/components/sectionhead.astro";
+import { Icon } from "astro-icon/components";
+import { getFormattedDate } from "@/utils/all";
 
 const docsEntries = await getCollection("docs");
 docsEntries.sort((a, b) => {
@@ -11,18 +14,63 @@ docsEntries.sort((a, b) => {
 });
 ---
 
-<Layout title="ドキュメント">
+<Layout
+  title="ドキュメント"
+  description="testingOsakaの参加規約、名前に込めた思い、ソシオクラシーに基づくコミュニティ運営などの公開ドキュメント一覧です。"
+>
   <Container>
-    <h1 class="text-3xl font-bold mt-10 mb-6">ドキュメント</h1>
-    <div class="prose">
-      <p>ここにストック型のドキュメント（ナレッジ、ガイドラインなど）をまとめていきます。</p>
-      <ul class="mt-6 space-y-2">
-        {docsEntries.map((doc) => (
-          <li>
-            <a href={`/docs/${doc.id}`} class="text-blue-600 hover:underline">{doc.data.title}</a>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <Sectionhead eyebrow="Documentation">
+      <Fragment slot="title">ドキュメント</Fragment>
+      <Fragment slot="desc">
+        参加規約や理念、ソシオクラシーに基づく運営ルールなど、ストック型のナレッジ・ガイドラインをまとめています。
+      </Fragment>
+    </Sectionhead>
+
+    <main class="mt-12 max-w-5xl mx-auto">
+      <div class="grid md:grid-cols-2 gap-5">
+        {
+          docsEntries.map((doc, index) => (
+            <a
+              href={`/docs/${doc.id}`}
+              class="group bg-surface rounded-2xl border border-line p-6 sm:p-7 transition-all duration-200 hover:-translate-y-1 hover:border-tako/50 hover:shadow-lg hover:shadow-sauce/6 flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-3">
+                  <span class="font-display text-xs font-extrabold text-tako-dark bg-tako-soft border border-tako/15 px-2.5 py-1 rounded-lg tracking-wider">
+                    DOC {String(doc.data.order ?? index + 1).padStart(2, "0")}
+                  </span>
+                  {doc.data.publishDate && (
+                    <time
+                      class="text-xs text-ink-subtle"
+                      datetime={doc.data.publishDate.toISOString()}
+                    >
+                      {getFormattedDate(doc.data.publishDate)}
+                    </time>
+                  )}
+                </div>
+
+                <h2 class="mt-4 text-lg sm:text-xl font-bold text-ink leading-snug group-hover:text-tako-dark transition-colors">
+                  {doc.data.title}
+                </h2>
+
+                {doc.data.description && (
+                  <p class="mt-2.5 text-sm text-ink-muted leading-relaxed">
+                    {doc.data.description}
+                  </p>
+                )}
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-line/70 flex items-center justify-between text-xs font-bold text-tako-dark">
+                <span>ドキュメントを読む</span>
+                <Icon
+                  class="w-4 h-4 transition-transform group-hover:translate-x-1"
+                  name="bx:bx-right-arrow-alt"
+                />
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </main>
   </Container>
 </Layout>

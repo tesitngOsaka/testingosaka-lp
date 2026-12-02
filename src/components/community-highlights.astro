@@ -1,0 +1,153 @@
+---
+import { getCollection } from "astro:content";
+import { Picture } from "astro:assets";
+import Container from "@/components/container.astro";
+import { Icon } from "astro-icon/components";
+import { getFormattedDate } from "@/utils/all";
+
+const publishedBlogEntries = (
+  await getCollection("blog", ({ data }) => {
+    return !data.draft && data.publishDate < new Date();
+  })
+).sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf());
+
+const latestPost = publishedBlogEntries[0];
+
+const docsEntries = (await getCollection("docs"))
+  .sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999))
+  .slice(0, 4);
+---
+
+<section class="py-16 sm:py-22 bg-cream-soft/70 border-y border-line">
+  <Container>
+    <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      <!-- Latest Blog Highlight -->
+      <div class="lg:col-span-5">
+        <div class="flex items-end justify-between gap-4 mb-6">
+          <div>
+            <p class="text-xs font-bold tracking-[0.14em] uppercase text-tako-dark">
+              Blog
+            </p>
+            <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
+              最新のブログ
+            </h2>
+          </div>
+          <a
+            href="/blog"
+            class="inline-flex items-center gap-1 text-sm font-semibold text-tako-dark hover:text-sauce transition-colors shrink-0"
+          >
+            <span>すべて見る</span>
+            <Icon class="w-4 h-4" name="bx:bx-right-arrow-alt" />
+          </a>
+        </div>
+
+        {
+          latestPost && (
+            <a
+              href={`/blog/${latestPost.id}`}
+              class="group block bg-surface rounded-2xl border border-line overflow-hidden transition-all duration-200 hover:-translate-y-1 hover:border-line-strong hover:shadow-lg hover:shadow-sauce/6"
+            >
+              <div class="aspect-[16/10] bg-surface overflow-hidden border-b border-line/70 flex items-center justify-center p-4">
+                <Picture
+                  src={latestPost.data.image.src}
+                  alt={latestPost.data.image.alt}
+                  sizes="(max-width: 1024px) 100vw, 460px"
+                  width={640}
+                  height={400}
+                  class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              </div>
+              <div class="p-6">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2.5 py-0.5 rounded-full bg-tako-soft text-tako-dark text-xs font-bold tracking-wide">
+                    {latestPost.data.category}
+                  </span>
+                  <time
+                    class="text-xs text-ink-subtle"
+                    datetime={latestPost.data.publishDate.toISOString()}
+                  >
+                    {getFormattedDate(latestPost.data.publishDate)}
+                  </time>
+                </div>
+
+                <h3 class="mt-3 text-xl font-bold text-ink leading-snug group-hover:text-tako-dark transition-colors">
+                  {latestPost.data.title}
+                </h3>
+
+                <p class="mt-2.5 text-sm text-ink-muted leading-relaxed line-clamp-3">
+                  {latestPost.data.snippet}
+                </p>
+
+                <div class="mt-5 pt-4 border-t border-line/70 flex items-center justify-between text-xs text-ink-subtle">
+                  <span class="font-medium text-ink-muted">
+                    執筆：{latestPost.data.author}
+                  </span>
+                  <span class="inline-flex items-center gap-1 font-semibold text-tako-dark group-hover:translate-x-0.5 transition-transform">
+                    記事を読む
+                    <Icon class="w-4 h-4" name="bx:bx-right-arrow-alt" />
+                  </span>
+                </div>
+              </div>
+            </a>
+          )
+        }
+      </div>
+
+      <!-- Featured Docs & Community Philosophy -->
+      <div class="lg:col-span-7">
+        <div class="flex items-end justify-between gap-4 mb-6">
+          <div>
+            <p class="text-xs font-bold tracking-[0.14em] uppercase text-tako-dark">
+              Docs &amp; Culture
+            </p>
+            <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
+              ドキュメント・運営の考え方
+            </h2>
+          </div>
+          <a
+            href="/docs"
+            class="inline-flex items-center gap-1 text-sm font-semibold text-tako-dark hover:text-sauce transition-colors shrink-0"
+          >
+            <span>一覧を見る</span>
+            <Icon class="w-4 h-4" name="bx:bx-right-arrow-alt" />
+          </a>
+        </div>
+
+        <p class="text-sm sm:text-base text-ink-muted leading-relaxed mb-5">
+          参加規約や名前に込めた思い、ソシオクラシーに基づくコミュニティ運営の実験など、testingOsakaの公開ドキュメントをまとめています。
+        </p>
+
+        <div class="grid gap-3.5">
+          {
+            docsEntries.map((doc, idx) => (
+              <a
+                href={`/docs/${doc.id}`}
+                class="group bg-surface rounded-2xl border border-line p-5 transition-all duration-200 hover:border-tako/45 hover:shadow-md hover:shadow-sauce/5 flex items-start justify-between gap-4"
+              >
+                <div class="flex items-start gap-4 min-w-0">
+                  <span class="font-display text-xs font-extrabold text-tako-dark bg-tako-soft border border-tako/15 rounded-lg w-8 h-8 flex items-center justify-center shrink-0 mt-0.5">
+                    {String(doc.data.order ?? idx + 1).padStart(2, "0")}
+                  </span>
+                  <div class="min-w-0">
+                    <h3 class="text-base sm:text-lg font-bold text-ink group-hover:text-tako-dark transition-colors leading-snug">
+                      {doc.data.title}
+                    </h3>
+                    {doc.data.description && (
+                      <p class="mt-1 text-sm text-ink-muted leading-relaxed line-clamp-2">
+                        {doc.data.description}
+                      </p>
+                    )}
+                  </div>
+                </div>
+                <Icon
+                  class="w-5 h-5 text-ink-subtle group-hover:text-tako-dark group-hover:translate-x-1 transition-all shrink-0 mt-1"
+                  name="bx:bx-right-arrow-alt"
+                />
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>

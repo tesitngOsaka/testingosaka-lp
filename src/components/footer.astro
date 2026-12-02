@@ -1,17 +1,123 @@
-<footer class="my-20">
-  <p class="text-center text-sm text-slate-500">
-    Copyright © {new Date().getFullYear()} testingOsaka. All rights reserved.
-  </p>
-  <!--
-    Can we ask you a favor 🙏
-    Please keep this backlink on your website if possible.
-    or Purchase a commercial license from https://web3templates.com
-  -->
-  <p class="text-center text-xs text-slate-500 mt-1">
-    Powered by <a
-      href="/"
-      class="hover:underline">
-      testingOsaka Team
-    </a>
-  </p>
+---
+import Container from "@/components/container.astro";
+import { Icon } from "astro-icon/components";
+
+const siteLinks = [
+  { label: "ホーム", href: "/" },
+  { label: "コミッティについて", href: "/about" },
+  { label: "ブログ", href: "/blog" },
+  { label: "ドキュメント", href: "/docs" },
+  { label: "お問い合わせ", href: "/contact" },
+];
+
+const communityLinks = [
+  {
+    label: "イベント一覧 (connpass)",
+    href: "https://teo.connpass.com/event/",
+    external: true,
+  },
+  { label: "testingOsakaという名前に込めた思い", href: "/docs/why-testingosaka" },
+  { label: "参加規約", href: "/docs/rules" },
+  { label: "ソシオクラシーとは", href: "/docs/sociocracy" },
+  { label: "コミュニティ運営費 ご支援のお願い", href: "/docs/donation" },
+];
+---
+
+<footer class="mt-24 border-t border-line bg-cream-soft/75">
+  <Container class="py-14 md:py-16">
+    <div class="grid gap-10 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <a href="/" class="inline-flex items-center gap-2.5 group">
+          <img
+            src="/favicon.png"
+            alt="testingOsaka ロゴマーク"
+            width="34"
+            height="34"
+            class="w-8 h-8 object-contain"
+          />
+          <span class="font-display text-xl font-extrabold tracking-tight text-ink">
+            testing<span class="text-tako">O</span>saka
+          </span>
+        </a>
+        <p class="mt-4 text-sm text-ink-muted leading-relaxed max-w-sm">
+          大阪や関西で働くソフトウェアエンジニアやプロダクト開発の当事者が、テストやQAについて語り、集うコミュニティ（略称：テオ）です。
+        </p>
+        <div class="mt-5 flex items-center gap-1.5" aria-hidden="true">
+          <span class="w-2.5 h-2.5 rounded-[2px] bg-aonori"></span>
+          <span class="w-2.5 h-2.5 rounded-[2px] bg-osaka-yellow"></span>
+          <span class="w-2.5 h-2.5 rounded-[2px] bg-shoga"></span>
+          <span class="w-2.5 h-2.5 rounded-[2px] bg-tako"></span>
+          <span class="ml-2 text-xs font-medium text-ink-subtle">
+            Osaka / Kansai QA &amp; Testing Community
+          </span>
+        </div>
+      </div>
+
+      <div class="md:col-span-3">
+        <h2 class="text-xs font-bold uppercase tracking-[0.14em] text-ink-subtle mb-4">
+          サイトマップ
+        </h2>
+        <ul class="space-y-2.5 text-sm">
+          {
+            siteLinks.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="text-ink-muted hover:text-tako-dark transition-colors"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="md:col-span-4">
+        <h2 class="text-xs font-bold uppercase tracking-[0.14em] text-ink-subtle mb-4">
+          コミュニティ &amp; ガイド
+        </h2>
+        <ul class="space-y-2.5 text-sm">
+          {
+            communityLinks.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  target={item.external ? "_blank" : undefined}
+                  rel={item.external ? "noopener noreferrer" : undefined}
+                  class="inline-flex items-center gap-1.5 text-ink-muted hover:text-tako-dark transition-colors"
+                >
+                  <span>{item.label}</span>
+                  {item.external && (
+                    <Icon class="w-3.5 h-3.5 opacity-75" name="bx:bx-link-external" />
+                  )}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-line flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ink-subtle">
+      <p>
+        Copyright © {new Date().getFullYear()} testingOsaka. All rights reserved.
+      </p>
+      <p>
+        Powered by{" "}
+        <a href="/" class="hover:text-tako-dark underline underline-offset-2 transition-colors">
+          testingOsaka Team
+        </a>
+        {" "}· Based on{" "}
+        <a
+          href="https://web3templates.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-tako-dark underline underline-offset-2 transition-colors"
+        >
+          Astroship
+        </a>
+      </p>
+    </div>
+  </Container>
 </footer>

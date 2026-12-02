@@ -8,6 +8,7 @@ import "../styles/global.css";
 
 export interface Props {
   title: string;
+  description?: string;
 }
 
 const siteUrl = Astro.site || Astro.url.origin;
@@ -18,10 +19,13 @@ const resolvedImageWithDomain = new URL(
   siteUrl
 ).toString();
 
-const { title } = Astro.props;
+const {
+  title,
+  description = "testingOsakaは、大阪や関西で働くソフトウェアエンジニアやプロダクト開発の当事者が、テストやQAについて語り、集うコミュニティ（略称：テオ）です。",
+} = Astro.props;
 
 const makeTitle = title
-  ? title + " | " + "testingOsaka"
+  ? `${title} | testingOsaka`
   : "testingOsaka";
 ---
 
@@ -29,40 +33,47 @@ const makeTitle = title
 <html lang="ja">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#FAF6F0" />
 
-    <!-- <link rel="preload" as="image" href={src} alt="Hero" /> -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+
     <SEO
       title={makeTitle}
-      description="testingOsakaのランディングページ"
+      description={description}
       canonical={canonicalURL}
       twitter={{
         creator: "@your_twitter_id", // 実際のTwitterアカウントのIDに変更してください
-        site: "@your_twitter_id",    // 実際のTwitterアカウントのIDに変更してください
+        site: "@your_twitter_id", // 実際のTwitterアカウントのIDに変更してください
         card: "summary_large_image",
       }}
       openGraph={{
         basic: {
           url: canonicalURL,
           type: "website",
-          title: `testingOsaka`,
+          title: makeTitle,
           image: resolvedImageWithDomain,
         },
         image: {
-          alt: "testingOsaka Homepage Screenshot",
+          alt: "testingOsaka 公式サイト",
         },
       }}
     />
   </head>
-  <body>
+  <body class="min-h-screen flex flex-col bg-cream text-ink">
     <Navbar />
-    <slot />
+    <div class="flex-1">
+      <slot />
+    </div>
     <Footer />
     <style is:global>
-      /* Improve Page speed */
-      /* https://css-tricks.com/almanac/properties/c/content-visibility/ */
       img {
         content-visibility: auto;
       }
