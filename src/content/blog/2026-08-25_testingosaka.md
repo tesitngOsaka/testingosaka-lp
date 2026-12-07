@@ -7,7 +7,7 @@ image: {
     alt: "仮のイメージ"
 }
 publishDate: "2026-08-24 09:00"
-category: "Evenet Context"
+category: "Event Context"
 author: "やまずん"
 tags: [ファシリテーション]
 ---
