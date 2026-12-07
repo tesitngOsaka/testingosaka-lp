@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content";
-import { Picture } from "astro:assets";
 import Layout from "@/layouts/Layout.astro";
+import ContentPicture from "@/components/ui/content-picture.astro";
 import Container from "@/components/container.astro";
 import Sectionhead from "@/components/sectionhead.astro";
 import { Icon } from "astro-icon/components";
@@ -41,7 +41,7 @@ publishedBlogEntries.sort(function (a, b) {
               >
                 <div class="grid md:grid-cols-12 items-stretch">
                   <div class="md:col-span-5 bg-surface border-b md:border-b-0 md:border-r border-line/70 flex items-center justify-center p-5 aspect-[16/10] md:aspect-auto overflow-hidden">
-                    <Picture
+                    <ContentPicture
                       src={blogPostEntry.data.image.src}
                       alt={blogPostEntry.data.image.alt}
                       sizes="(max-width: 768px) 100vw, 420px"

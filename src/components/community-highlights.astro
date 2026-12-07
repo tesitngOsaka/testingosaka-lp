@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content";
-import { Picture } from "astro:assets";
 import Container from "@/components/container.astro";
+import ContentPicture from "@/components/ui/content-picture.astro";
 import { Icon } from "astro-icon/components";
 import { getFormattedDate } from "@/utils/all";
 
@@ -48,7 +48,7 @@ const docsEntries = (await getCollection("docs"))
               class="group block bg-surface rounded-2xl border border-line overflow-hidden transition-all duration-200 hover:-translate-y-1 hover:border-line-strong hover:shadow-lg hover:shadow-sauce/6"
             >
               <div class="aspect-[16/10] bg-surface overflow-hidden border-b border-line/70 flex items-center justify-center p-4">
-                <Picture
+                <ContentPicture
                   src={latestPost.data.image.src}
                   alt={latestPost.data.image.alt}
                   sizes="(max-width: 1024px) 100vw, 460px"

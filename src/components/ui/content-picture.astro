@@ -1,0 +1,30 @@
+---
+/**
+ * Content Collections の画像（`image()` によるローカル画像 or リモート URL 文字列）を
+ * 型安全に <Picture> へ渡すためのラッパー。
+ * union 型のままでは <Picture> のローカル/リモート用 Props を TypeScript が絞り込めないため、
+ * ここで分岐させる。
+ */
+import { Picture } from "astro:assets";
+
+interface Props {
+  src: ImageMetadata | string;
+  alt: string;
+  width: number;
+  height: number;
+  sizes?: string;
+  class?: string;
+  loading?: "eager" | "lazy";
+  decoding?: "sync" | "async" | "auto";
+}
+
+const { src, ...rest } = Astro.props;
+---
+
+{
+  typeof src === "string" ? (
+    <Picture src={src} {...rest} />
+  ) : (
+    <Picture src={src} {...rest} />
+  )
+}

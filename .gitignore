@@ -6,6 +6,10 @@ dist/
 # dependencies
 node_modules/
 
+# other package manager lockfiles (this repo uses npm)
+pnpm-lock.yaml
+yarn.lock
+
 # logs
 npm-debug.log*
 yarn-debug.log*
