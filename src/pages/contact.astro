@@ -1,34 +1,129 @@
 ---
 import Container from "@/components/container.astro";
 import Sectionhead from "@/components/sectionhead.astro";
+import Link from "@/components/ui/link.astro";
 import Layout from "@/layouts/Layout.astro";
 import { Icon } from "astro-icon/components";
+
+const helpfulDocs = [
+  {
+    title: "testingOsakaの参加規約",
+    href: "/docs/rules",
+    desc: "イベント参加時のルールやお願いについて",
+  },
+  {
+    title: "実行委員会の基本理念と規約",
+    href: "/docs/committee-principles",
+    desc: "コミュニティ運営のスタンスや方針について",
+  },
+  {
+    title: "コミュニティ運営費 ご支援のお願い",
+    href: "/docs/donation",
+    desc: "任意の寄付と会計報告の運用について",
+  },
+];
 ---
 
-<Layout title="Contact">
+<Layout
+  title="お問い合わせ"
+  description="testingOsakaへのお問い合わせ・ご相談窓口（メール・Discord）のご案内です。"
+>
   <Container>
-    <Sectionhead>
+    <Sectionhead eyebrow="Contact">
       <Fragment slot="title">お問い合わせ</Fragment>
-      <Fragment slot="desc">ご相談やご質問はこちら</Fragment>
+      <Fragment slot="desc">
+        コミュニティやイベントに関するご相談・ご質問は、メールまたはDiscordよりお気軽にご連絡ください。
+      </Fragment>
     </Sectionhead>
 
-    <div class="grid md:grid-cols-2 gap-10 mx-auto max-w-4xl mt-16">
-      <div>
-        <h2 class="font-medium text-2xl text-gray-800">お問い合わせ</h2>
-        <p class="text-lg leading-relaxed text-slate-500 mt-3">
-          testingosaka(at)googlegroups.com、あるいはDiscordにてご相談ください。
-        </p>
-        <div class="mt-5">
-          <div class="flex items-center mt-2 space-x-2 text-gray-600">
-            <Icon class="text-gray-400 w-4 h-4" name="uil:envelope" />
-            <span>testingosaka(at)googlegroups.com</span>
+    <main class="mt-12 max-w-4xl mx-auto space-y-6">
+      <!-- Primary Contact Channels -->
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-surface rounded-2xl border border-line p-7 shadow-xs flex flex-col">
+          <div class="w-11 h-11 rounded-xl bg-tako-soft border border-tako/15 text-tako-dark flex items-center justify-center">
+            <Icon class="w-5 h-5" name="uil:envelope" />
           </div>
-          <div class="flex items-center mt-2 space-x-2 text-gray-600">
-            <Icon class="text-gray-400 w-4 h-4" name="simple-icons:discord" />
-            <span>Discordコミュニティ</span>
+          <h2 class="mt-5 text-xl font-bold text-ink">メールでのお問い合わせ</h2>
+          <p class="mt-2.5 text-sm text-ink-muted leading-relaxed">
+            取材・協賛・会場提供のご相談や、公式なご連絡は実行委員会のメールアドレス宛にお送りください。
+          </p>
+          <div class="mt-auto pt-6">
+            <div class="rounded-xl bg-cream border border-line px-4 py-3 font-mono text-sm font-semibold text-sauce break-all">
+              testingosaka(at)googlegroups.com
+            </div>
+            <p class="mt-2 text-xs text-ink-subtle">
+              ※ スパム対策のため <code class="font-mono">(at)</code> を <code class="font-mono">@</code> に置き換えてご送信ください。
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-surface rounded-2xl border border-line p-7 shadow-xs flex flex-col">
+          <div class="w-11 h-11 rounded-xl bg-osaka-yellow-soft border border-osaka-yellow/45 text-sauce flex items-center justify-center">
+            <Icon class="w-5 h-5" name="simple-icons:discord" />
+          </div>
+          <h2 class="mt-5 text-xl font-bold text-ink">Discordコミュニティ</h2>
+          <p class="mt-2.5 text-sm text-ink-muted leading-relaxed">
+            普段のちょっとした疑問やイベントについてのカジュアルなご相談は、Discordコミュニティでも受け付けています。
+          </p>
+          <div class="mt-auto pt-6">
+            <div class="rounded-xl bg-cream border border-line px-4 py-3 text-sm text-ink-muted">
+              イベント参加時やメンバーとの交流の中で、気軽に声をかけてください。
+            </div>
           </div>
         </div>
       </div>
-    </div>
+
+      <!-- Event / connpass Card -->
+      <div class="rounded-2xl bg-gradient-to-r from-sauce to-sauce-deep p-6 sm:p-8 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div>
+          <p class="text-xs font-bold tracking-[0.14em] uppercase text-osaka-yellow">
+            Events
+          </p>
+          <h2 class="mt-1 text-xl sm:text-2xl font-extrabold text-white">
+            イベントの開催予定・お申し込み
+          </h2>
+          <p class="mt-2 text-sm text-[#EFE5DC] leading-relaxed">
+            次回の開催日程やテーマの確認、参加登録は connpass のグループページにてご案内しています。
+          </p>
+        </div>
+        <Link
+          href="https://teo.connpass.com/event/"
+          target="_blank"
+          rel="noopener noreferrer"
+          style="inverted"
+          size="md"
+          class="shrink-0"
+        >
+          <Icon class="w-4 h-4" name="bx:bx-calendar-event" />
+          <span>connpassを見る</span>
+          <Icon class="w-3.5 h-3.5" name="bx:bx-link-external" />
+        </Link>
+      </div>
+
+      <!-- Helpful Related Docs -->
+      <div class="bg-surface rounded-2xl border border-line p-6 sm:p-8">
+        <h2 class="text-lg font-bold text-ink">関連ドキュメント</h2>
+        <p class="mt-1 text-sm text-ink-muted">
+          お問い合わせの前に、以下の公開ガイドラインもあわせてご確認ください。
+        </p>
+        <div class="mt-5 grid sm:grid-cols-3 gap-3.5">
+          {
+            helpfulDocs.map((doc) => (
+              <a
+                href={doc.href}
+                class="group rounded-xl bg-cream/70 border border-line p-4 hover:border-tako/45 hover:bg-tako-soft/30 transition-all"
+              >
+                <h3 class="text-sm font-bold text-ink group-hover:text-tako-dark transition-colors">
+                  {doc.title}
+                </h3>
+                <p class="mt-1 text-xs text-ink-muted leading-relaxed">
+                  {doc.desc}
+                </p>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </main>
   </Container>
 </Layout>

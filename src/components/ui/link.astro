@@ -1,9 +1,9 @@
 ---
 interface Props {
   href: string;
-  size?: "md" | "lg";
+  size?: "sm" | "md" | "lg";
   block?: boolean;
-  style?: "outline" | "primary" | "inverted" | "muted";
+  style?: "outline" | "primary" | "inverted" | "muted" | "sauce";
   class?: string;
   [x: string]: any;
 }
@@ -18,15 +18,22 @@ const {
 } = Astro.props;
 
 const sizes = {
-  lg: "px-5 py-2.5",
-  md: "px-4 py-2",
+  sm: "px-4 py-2 text-sm",
+  md: "px-5 py-2.5 text-sm",
+  lg: "px-6 py-3.5 text-base",
 };
 
 const styles = {
-  outline: "bg-white border-2 border-black hover:bg-gray-100 text-black ",
-  primary: "bg-black text-white hover:bg-gray-800  border-2 border-transparent",
-  inverted: "bg-white text-black   border-2 border-transparent",
-  muted: "bg-gray-100 hover:bg-gray-200   border-2 border-transparent",
+  primary:
+    "bg-tako text-white hover:bg-tako-dark shadow-sm shadow-tako/20 hover:shadow-md hover:shadow-tako/25 border border-transparent",
+  sauce:
+    "bg-sauce text-white hover:bg-sauce-deep shadow-sm shadow-sauce/20 border border-transparent",
+  outline:
+    "bg-surface text-ink border border-line-strong hover:border-tako hover:text-tako-dark hover:bg-tako-soft/40",
+  inverted:
+    "bg-surface text-sauce hover:bg-osaka-yellow-soft border border-transparent shadow-md shadow-black/15",
+  muted:
+    "bg-cream-soft text-ink hover:bg-line/70 border border-line",
 };
 ---
 
@@ -34,11 +41,12 @@ const styles = {
   href={href}
   {...rest}
   class:list={[
-    "rounded-sm text-center transition focus-visible:ring-2 ring-offset-2 ring-gray-200",
+    "inline-flex items-center justify-center gap-2 rounded-full font-semibold text-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tako focus-visible:ring-offset-2 focus-visible:ring-offset-cream active:scale-[0.99]",
     block && "w-full",
     sizes[size],
     styles[style],
     className,
   ]}
-  ><slot />
+>
+  <slot />
 </a>

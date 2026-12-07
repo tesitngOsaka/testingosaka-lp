@@ -1,16 +1,72 @@
 ---
-import Link from "./ui/link.astro";
+import Container from "@/components/container.astro";
+import { Icon } from "astro-icon/components";
 ---
 
-<div
-  class="bg-black p-8 md:px-20 md:py-20 mt-20 mx-auto max-w-5xl rounded-lg flex flex-col items-center text-center">
-  <h2 class="text-white text-4xl md:text-6xl tracking-tight">
-    一緒に関西を<br/>盛り上げましょう
-  </h2>
-  <p class="text-slate-400 mt-4 text-lg md:text-xl">
-    エンジニアやデザイナー、マネージャーといった<br>様々な専門性を持つ方々同士でテストを通じて繋がろう。<br>もちろんテスターも！
-  </p>
-  <div class="flex mt-5">
-    <Link href="https://teo.connpass.com/event/" style="inverted">今すぐ参加する<br>(connpassページへ遷移)</Link>
-  </div>
-</div>
+<section class="pt-16 sm:pt-22">
+  <Container>
+    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-sauce via-sauce to-sauce-deep px-6 py-12 sm:px-12 sm:py-16 md:px-16 md:py-20 text-center shadow-2xl shadow-sauce/20">
+      <!-- Warm decorative glows -->
+      <div
+        class="pointer-events-none absolute -top-24 -left-16 w-72 h-72 rounded-full bg-tako/28 blur-3xl"
+        aria-hidden="true"
+      >
+      </div>
+      <div
+        class="pointer-events-none absolute -bottom-24 -right-16 w-80 h-80 rounded-full bg-osaka-yellow/18 blur-3xl"
+        aria-hidden="true"
+      >
+      </div>
+
+      <!-- Subtle takoyaki pixel motif in corner -->
+      <div
+        class="pointer-events-none absolute top-6 right-6 hidden sm:flex items-center gap-1.5 opacity-80"
+        aria-hidden="true"
+      >
+        <span class="w-2.5 h-2.5 rounded-[2px] bg-aonori"></span>
+        <span class="w-2.5 h-2.5 rounded-[2px] bg-osaka-yellow"></span>
+        <span class="w-2.5 h-2.5 rounded-[2px] bg-shoga"></span>
+      </div>
+
+      <div class="relative max-w-2xl mx-auto flex flex-col items-center">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-osaka-yellow text-xs font-bold tracking-[0.14em] uppercase">
+          Join the Community
+        </span>
+
+        <h2 class="mt-5 text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-[1.25]">
+          一緒に関西を<br class="sm:hidden" />盛り上げましょう
+        </h2>
+
+        <p class="mt-5 text-base sm:text-lg text-[#EFE5DC] leading-[1.85]">
+          エンジニアやデザイナー、マネージャーといった様々な専門性を持つ方々同士でテストを通じて繋がろう。<br class="hidden sm:inline" />
+          もちろんテスターも大歓迎です！
+        </p>
+
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full sm:w-auto">
+          <a
+            href="https://teo.connpass.com/event/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-osaka-yellow text-sauce-deep font-extrabold text-base hover:bg-[#ffe159] transition-all duration-200 shadow-lg shadow-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-osaka-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-sauce"
+          >
+            <Icon class="w-5 h-5 shrink-0" name="bx:bx-calendar-event" />
+            <span>今すぐ参加する</span>
+            <Icon class="w-4 h-4 shrink-0" name="bx:bx-link-external" />
+          </a>
+
+          <a
+            href="/about"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white/10 text-white border border-white/20 font-semibold text-base hover:bg-white/18 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+          >
+            <span>実行委員を見てみる</span>
+            <Icon class="w-4 h-4 shrink-0" name="bx:bx-right-arrow-alt" />
+          </a>
+        </div>
+
+        <p class="mt-4 text-xs text-[#D6C5B8]">
+          ※ イベントの詳細・参加申込は connpass ページへ遷移します
+        </p>
+      </div>
+    </div>
+  </Container>
+</section>

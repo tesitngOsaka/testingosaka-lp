@@ -1,8 +1,8 @@
 ---
 interface Props {
-  size?: "md" | "lg";
+  size?: "sm" | "md" | "lg";
   block?: boolean;
-  style?: "outline" | "primary" | "inverted";
+  style?: "outline" | "primary" | "inverted" | "sauce";
   class?: string;
   [x: string]: any;
 }
@@ -16,25 +16,32 @@ const {
 } = Astro.props;
 
 const sizes = {
-  md: "px-5 py-2.5",
-  lg: "px-6 py-3",
+  sm: "px-4 py-2 text-sm",
+  md: "px-5 py-2.5 text-sm",
+  lg: "px-6 py-3.5 text-base",
 };
 
 const styles = {
-  outline: "border-2 border-black hover:bg-black text-black hover:text-white",
   primary:
-    "bg-black text-white hover:bg-slate-900  border-2 border-transparent",
+    "bg-tako text-white hover:bg-tako-dark shadow-sm shadow-tako/20 border border-transparent",
+  sauce:
+    "bg-sauce text-white hover:bg-sauce-deep shadow-sm border border-transparent",
+  outline:
+    "bg-surface border border-line-strong text-ink hover:border-tako hover:text-tako-dark",
+  inverted:
+    "bg-surface text-sauce hover:bg-osaka-yellow-soft border border-transparent",
 };
 ---
 
 <button
   {...rest}
   class:list={[
-    "rounded-sm text-center transition focus-visible:ring-2 ring-offset-2 ring-gray-200",
+    "inline-flex items-center justify-center gap-2 rounded-full font-semibold text-center transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tako focus-visible:ring-offset-2 focus-visible:ring-offset-cream active:scale-[0.99]",
     block && "w-full",
     sizes[size],
     styles[style],
     className,
   ]}
-  ><slot />
+>
+  <slot />
 </button>
