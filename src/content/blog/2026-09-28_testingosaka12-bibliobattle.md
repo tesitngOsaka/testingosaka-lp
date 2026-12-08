@@ -1,12 +1,12 @@
 ---
-draft: true
+draft: false
 title: "testingOsaka #12 のビブリオバトルで持っていった本たち"
 snippet: "2026年9月28日に開催されたtestingOsaka #12のビブリオバトルで、実際に紹介した本や当日の雰囲気に合わせて持参した本たちを振り返ります。"
 image: {
     src: "../../assets/testingosaka.png",
     alt: "testingOsaka #12 ビブリオバトル"
 }
-publishDate: "2026-09-28 09:00"
+publishDate: "2026-12-08 09:00"
 category: "Event Report"
 author: "やまずん"
 tags: [ビブリオバトル, 書籍紹介, testingOsaka]
