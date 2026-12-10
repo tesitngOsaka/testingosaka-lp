@@ -3,6 +3,23 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+// Treat timezone-less date/datetime strings in frontmatter as JST (+09:00)
+// so UTC build environments (e.g. Cloudflare Pages) don't shift publishDate by 9 hours.
+const NAIVE_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const NAIVE_DATETIME_RE = /^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?$/;
+
+const jstDateSchema = z.preprocess((value) => {
+  if (typeof value !== 'string') return value;
+  const trimmed = value.trim();
+  if (NAIVE_DATE_RE.test(trimmed)) {
+    return `${trimmed}T00:00:00+09:00`;
+  }
+  if (NAIVE_DATETIME_RE.test(trimmed)) {
+    return `${trimmed.replace(' ', 'T')}+09:00`;
+  }
+  return trimmed;
+}, z.coerce.date());
+
 // 2. Define your collection(s)
 const blogCollection = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
@@ -14,7 +31,7 @@ const blogCollection = defineCollection({
       src: z.union([image(), z.string()]),
       alt: z.string(),
     }),
-    publishDate: z.coerce.date(),
+    publishDate: jstDateSchema,
     author: z.string().default('Astroship'),
     category: z.string(),
     tags: z.array(z.string()),
@@ -26,7 +43,7 @@ const docsCollection = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string().optional(),
-    publishDate: z.coerce.date().optional(),
+    publishDate: jstDateSchema.optional(),
     order: z.number().optional(),
   }),
 });
@@ -41,7 +58,7 @@ const teamCollection = defineCollection({
       src: z.union([image(), z.string()]),
       alt: z.string(),
     }),
-    publishDate: z.coerce.date(),
+    publishDate: jstDateSchema,
     link: z.string().optional(),
     bio: z.string().optional(),
   }),
