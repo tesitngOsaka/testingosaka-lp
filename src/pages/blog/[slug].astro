@@ -22,7 +22,11 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 ---
 
-<Layout title={entry.data.title} description={entry.data.snippet}>
+<Layout
+  title={entry.data.title}
+  description={entry.data.snippet}
+  ogType="article"
+  image={typeof entry.data.image.src === 'string' ? entry.data.image.src : entry.data.image.src.src}>
   <Container>
     <div class="mx-auto max-w-3xl pt-8 sm:pt-12">
       <!-- Breadcrumb -->
