@@ -5,7 +5,6 @@ publishDate: 2026-06-06
 order: 7
 ---
 
-# コミュニティ運営費 ご支援のお願い
 
 ![賽銭箱](/saisenbako.jpg)
 
