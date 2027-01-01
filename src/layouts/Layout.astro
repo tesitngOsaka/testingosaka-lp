@@ -8,18 +8,24 @@ import "../styles/global.css";
 export interface Props {
   title: string;
   description?: string;
+  noindex?: boolean;
+  ogType?: string;
+  image?: string;
 }
 
 const siteUrl = Astro.site || Astro.url.origin;
 const canonicalURL = new URL(Astro.url.pathname, siteUrl).toString();
 
+const { image } = Astro.props;
 const resolvedImageWithDomain = new URL(
-  "/testingosakaog.png",
+  image ?? "/testingosakaog.png",
   siteUrl
 ).toString();
 
 const {
   title,
+  noindex = false,
+  ogType = "website",
   description = "testingOsakaは、大阪や関西で働くソフトウェアエンジニアやプロダクト開発の当事者が、テストやQAについて語り、集うコミュニティ（略称：テオ）です。",
 } = Astro.props;
 
@@ -40,13 +46,14 @@ const makeTitle = title
       title={makeTitle}
       description={description}
       canonical={canonicalURL}
+      noindex={noindex}
       twitter={{
         card: "summary_large_image",
       }}
       openGraph={{
         basic: {
           url: canonicalURL,
-          type: "website",
+          type: ogType,
           title: makeTitle,
           image: resolvedImageWithDomain,
         },
